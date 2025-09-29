@@ -6,6 +6,18 @@ const Header = (params) => {
   )
 }
 
+const Content = (params) => {
+  return(
+    <p> {params.part} {params.exercise} + Content</p>
+  )
+}
+
+const Total = params => {
+  return (
+    <p>Number of exercises {params.first + params.second + params.thrid} + Total</p>
+  )
+}
+
 const App = () => {
   const course = 'Half Stack application development'
   const part1 = 'Fundamentals of React'
@@ -18,16 +30,10 @@ const App = () => {
   return (
     <div>
       <Header course={course}/>
-      <p>
-        {part1} {exercises1}
-      </p>
-      <p>
-        {part2} {exercises2}
-      </p>
-      <p>
-        {part3} {exercises3}
-      </p>
-      <p>Number of exercises {exercises1 + exercises2 + exercises3}</p>
+      <Content part={part1} exercise={exercises1} />
+      <Content part={part2} exercise={exercises2} />
+      <Content part={part3} exercise={exercises3} />
+      <Total first={exercises1} second={exercises2} thrid={exercises3} />
     </div>
   )
 }
