@@ -6,9 +6,17 @@ const Header = (params) => {
   )
 }
 
-const Content = (params) => {
+const Part = params => {
   return(
-    <p> {params.part} {params.exercise} + Content</p>
+    <p> {params.part} {params.exercise} + Part</p>
+  )
+}
+
+const Content = (params) => {
+   return (
+    <div>
+      <Part part = {params.part} exercise={params.exercise}></Part>
+    </div>
   )
 }
 
